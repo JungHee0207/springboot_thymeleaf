@@ -1,0 +1,29 @@
+package bank;
+
+import java.util.Scanner;
+
+public class BankMain {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner scan= new Scanner(System.in);
+		BankController bc = new BankController();
+		
+		bc.addBank();
+		
+		bc.addCustomer();
+		try {
+			bc.myBank(scan);
+			
+			
+			
+		}catch(Exception e) {
+			
+		}
+		
+		
+		scan.close();
+		
+	}
+
+}

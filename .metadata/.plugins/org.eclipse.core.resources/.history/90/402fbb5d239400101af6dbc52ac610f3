@@ -1,0 +1,47 @@
+package day16;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class StreamEx02 {
+
+	public static void main(String[] args) {
+		/*
+		 * 여행사 상품
+		 * 여행비용이 15세 이상은 100만원, 15세 미만은 80만원 계산
+		 * 고객 5명이 패키지 여행을 떠난다고 가정 했을 경우
+		 * 1. 비용을 계산 => 출력
+		 * 2. 고객명단 출력
+		 * 
+		 * Customer 클래스 생성  ArrayList 관리
+		 * 
+		 * 예)
+		 * 이름 : 홍길도 나이 :40 비용:100
+		 * 이름 : 봉미선 나이 :38 비용:100
+		 * 이름 : 짱구 나이 :15 비용:100
+		 * 이름 : 짱아 나이 :10 비용:80
+		 * 이름 : 흰둥이 나이 :30 비용:100
+		 * 총 여행경비 : 000
+		 * 
+		 * 3. 20세 이상 성인 고객 명단 출력 => 이름순으로 정렬
+		 * 
+		 * 
+		 */
+		
+		List<Customer> cust = new ArrayList<>();
+		
+		cust.add(new Customer("홍길동", 40));
+		cust.add(new Customer("봉미선", 38));
+		cust.add(new Customer("짱구", 15));
+		cust.add(new Customer("짱아", 10));
+		cust.add(new Customer("흰둥이", 30));
+		
+		System.out.println("--고객별 비용 출력--");
+		cust.stream().forEach(n->System.out.println(n.getName()+":"+n.getCost()+"원"));
+		System.out.println("--고객별 명단 출력--");
+		cust.stream().forEach(n->System.out.println(n.toString()));
+		System.out.println("--20세 이상 성인 고객 명단 출력--");
+		cust.stream().filter(n->n.getAge()>=20).forEach(n->System.out.println(n.getName()));
+	}
+
+}

@@ -1,0 +1,15 @@
+package day18;
+
+public class Thread04 {
+
+	public static void main(String[] args) {
+		/*
+		 * critical section (임계영역 : 공유영역)
+		 * 두개 이상의 thread가 동시에 접근 할 수 있는 구영
+		 * 동시 여러개의 threan가 공유영역의 값을 가지려고 하면 충돌이 발생 할 수 있음.
+		 * 교착상태(deadlock) 
+		 */
+
+	}
+
+}

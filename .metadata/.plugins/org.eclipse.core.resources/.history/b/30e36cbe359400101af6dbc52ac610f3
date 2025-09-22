@@ -1,0 +1,14 @@
+package day17;
+
+public class File01 {
+
+	public static void main(String[] args) {
+		// File : java.io.* => try/catch를 해줘야 함.
+		/*
+		 * java 는 입력스트림, 출력스트림을 통해 데이터를 입출력함.
+		 * inputStream / outStream(IOStream) : 단방향으로 흘러가는 형태
+		 * 
+		 */
+	}
+
+}

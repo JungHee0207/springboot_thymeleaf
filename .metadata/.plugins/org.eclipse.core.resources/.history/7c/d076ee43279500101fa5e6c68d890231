@@ -1,0 +1,18 @@
+package bank;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Bank {
+	private String bankName;
+	private List<Customer> customers = new ArrayList<>();
+	
+	public Bank() {}
+	public Bank(String bankName) {
+		this.bankName = bankName;
+	}
+	
+	public void addCustomer(Customer customer) {
+		customers.add(customer);
+	}
+}

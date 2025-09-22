@@ -1,0 +1,10 @@
+package day17;
+
+public class File01 {
+
+	public static void main(String[] args) {
+		// File : java.io.* => try/catch를 해줘야 함.
+
+	}
+
+}

@@ -1,0 +1,14 @@
+package day05;
+
+public class ArrayEx02 {
+
+	public static void main(String[] args) {
+		// 
+		 String[] fileName = {
+				 "이것이자바다.java","java의 정석.java","Array.txt",
+				 "array.java","String.png","StringMethod.jpg",
+				 "ArrayMethod.java","method.png","javaMethod.jpg"
+		 };
+	}
+
+}

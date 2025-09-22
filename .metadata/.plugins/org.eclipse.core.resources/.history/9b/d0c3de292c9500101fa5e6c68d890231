@@ -1,0 +1,8 @@
+package bank;
+
+public class BankController {
+	
+	private List<Bank> bank = new ArrayList<>();
+	private Customer myBank;
+	
+}

@@ -1,0 +1,64 @@
+package examStudent;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+
+import examStudent.Subject;
+
+public class Student {
+	//학번(stdNum), 이름, 나이, 전화번호, 주소, 
+    //수강과목(Subject[5] class), cnt
+	private String stdNum;
+	private String stdName;
+	private int stdAge;
+	@Override
+	public int hashCode() {
+		return Objects.hash(stdNum);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Student other = (Student) obj;
+		return Objects.equals(stdNum, other.stdNum);
+	}
+
+	private String stdPhone;
+	private String stdAddress;
+	private List<Subject> subject = new ArrayList<Subject>(); // 각자 본인이 신청한 수강목록
+	
+	public List<Subject> getSubject() {
+		return subject;
+	}
+
+	public void setSubject(List<Subject> subject) {
+		this.subject = subject;
+	}
+
+	//생성자
+	public Student() {}
+
+	public Student(String stdNum, String stdName, int stdAge, String stdPhone, String stdAddress) {
+		this.stdNum = stdNum;
+		this.stdName = stdName;
+		this.stdAge = stdAge;
+		this.stdPhone = stdPhone;
+		this.stdAddress = stdAddress;
+	}
+
+	public Student(String stdNum, String stdName) {
+		this.stdNum = stdNum;
+		this.stdName = stdName;
+	}
+	
+	
+	
+
+}

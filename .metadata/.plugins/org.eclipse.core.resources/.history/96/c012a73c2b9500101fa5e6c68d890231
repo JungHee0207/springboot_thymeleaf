@@ -1,0 +1,151 @@
+package bank;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class Customer {
+	/* Customer 클래스 
+	 * 은행명  	예금주면	계좌번호 	잔액
+	 * 
+	 */
+	private String bankName;
+	private String name ;	// 예금주명
+	private String account;	// 계좌번호
+	private int balance;	// 잔액
+	
+	public Customer(String bankName, String name, String account, int balance) {
+		super();
+		this.bankName = bankName;
+		this.name = name;
+		this.account = account;
+		this.balance = balance;
+	}
+	
+	// 파일이름 리턴 메서드
+	private String getFileName() {
+		return name + "_" +bankName +".txt";
+	}
+	
+	// 파일에 기록
+	private void fileSave(String action, int amount) {
+		try {
+			FileWriter fw = new FileWriter(getFileName(),true);
+			String data = action+" : " + + amount + "원 "+ action +" 완료. 현재 잔액:" + this.balance + "원\r\n";
+			
+			fw.write(action);
+			fw.close();
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		
+	}
+	
+	// 입금
+	public void deposit(int amount) {
+		this.balance += amount;
+		System.out.println(account + "원 입금완료. 현재 잔액:" + this.balance + "원\r\n");
+		// 파일로 출력
+		fileSave("입금", amount);
+	}
+	
+	// 출금
+	public void withdraw(int amount) {
+		if(this.balance < amount) {
+			System.out.println("잔액부족! 출금 실패!!");
+			return;
+		}
+		this.balance -= amount;
+		System.out.println(account + "원 출금완료. 현재 잔액:" + this.balance + "원\r\n");
+		// 파일로 출력
+		fileSave("출금", amount);
+	}
+	
+	// 송금
+	public void transfer(Customer to, int amount) {
+		if(this.balance < amount) {
+			System.out.println("잔액부족! 출금 실패!!");
+			return;
+		}
+		this.balance -= amount;
+		to.setBalance(to.getBalance() + amount);
+		System.out.println(to.getName() + "님께 "+ account + "원 출금완료. 현재 잔액:" 
+		              + this.balance + "원\r\n");
+		// 파일로 출력
+		fileSave("송금 -> " + to.getName(), amount);
+		to.fileSave("송금 <- " + this.name, amount);
+		
+	}
+	
+	
+	// 통장 내역 출력
+	public void showAccountInfo() {
+		System.out.println("계좌번호:"+account+", 이름:"+name+", 은행:"
+	                       +  bankName+", 잔액:"+ balance);
+		System.out.println("--거래 내역(최근)--");
+		try {
+			BufferedReader br = new BufferedReader(new FileReader(getFileName()));
+			String line = null;
+			
+			while((line = br.readLine()) !=null) {
+				System.out.println(" - " + line);
+			}
+		}catch(IOException e) {
+			System.out.println("거래내역이 없습니다.");
+		}
+		
+	}
+	
+	// 최종 잔액 불러오기(마지막줄 읽기)
+	private void loadFromFile() {
+		File file = new File(getFileName());
+		
+		if(!file.exists()) return;
+		
+		try {
+			BufferedReader br = new BufferedReader(new FileReader(getFileName()));
+			String line = null;
+			String lastLine = null;
+			
+			while((line = br.readLine()) !=null) {
+				lastLine = line
+			}
+		}catch(IOException e) {
+			System.out.println("거래내역이 없습니다.");
+		}
+		
+	}
+	
+	public String getBankName() {
+		return bankName;
+	}
+	public void setBankName(String bankName) {
+		this.bankName = bankName;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public String getAccount() {
+		return account;
+	}
+	public void setAccount(String account) {
+		this.account = account;
+	}
+	public int getBalance() {
+		return balance;
+	}
+	public void setBalance(int balance) {
+		this.balance = balance;
+	}
+	@Override
+	public String toString() {
+		return "Customer [bankName=" + bankName + ", name=" + name + ", account=" + account + ", balance=" + balance
+				+ "]";
+	}
+	
+}

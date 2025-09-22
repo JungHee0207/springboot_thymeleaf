@@ -1,0 +1,15 @@
+package day17;
+
+// 문서 상태 Enum
+enum DocumentStatus{
+	
+}
+
+public class EnumEx02 {
+
+	public static void main(String[] args) {
+		// 
+
+	}
+
+}

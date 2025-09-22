@@ -1,0 +1,17 @@
+package word;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Word {
+	private String word;
+	private List<String> mean ;
+	
+	public Word() {
+		mean = new ArrayList<>();
+	}
+	
+	public Word(String word) {
+		this.word = word;
+	}
+}

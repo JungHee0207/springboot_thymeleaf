@@ -1,0 +1,12 @@
+package day17;
+
+public class File04 {
+
+	public static void main(String[] args) {
+		// C:\web_0826_ljh\memo
+		
+		String fileName = "C:\\web_0826_ljh\\memo";
+		// 파일이름(경로 + 파일명 + 확장자)
+	}
+
+}

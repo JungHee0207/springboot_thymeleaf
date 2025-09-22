@@ -1,0 +1,45 @@
+package word;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Word {
+	private String word;
+	private List<String> mean ;
+	
+	public Word() {
+		mean = new ArrayList<>();
+	}
+	
+	public Word(String word) {
+		this.word = word;
+	}
+	
+	public Word(String word, List<String> mean) {
+		this.word= word;
+		this.mean = mean;
+	}
+
+	public String getWord() {
+		return word;
+	}
+
+	public void setWord(String word) {
+		this.word = word;
+	}
+
+	public List<String> getMean() {
+		return mean;
+	}
+
+	public void setMean(List<String> mean) {
+		this.mean = mean;
+	}
+
+	@Override
+	public String toString() {
+		return "[" + word + ":" + mean + "]";
+	}
+	
+	
+}

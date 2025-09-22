@@ -1,0 +1,18 @@
+package day17;
+
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class File04 {
+
+	public static void main(String[] args) throws IOException {
+		// C:\web_0826_ljh\memo
+		
+		String fileName = "C:\\web_0826_ljh\\memo\\writer.txt";
+		// 파일이름(경로 + 파일명 + 확장자)
+		FileWriter fw = new FileWriter(fileName);
+		
+		
+	}
+
+}

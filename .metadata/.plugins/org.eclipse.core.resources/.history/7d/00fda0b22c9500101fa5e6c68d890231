@@ -1,0 +1,33 @@
+package bank;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class BankController {
+	
+	private List<Bank> bank = new ArrayList<>();
+	private Customer myBank;
+	
+	public void addBank() {
+		bank.add(new Bank("우리은행"));
+		bank.add(new Bank("신한은행"));
+	}
+	
+	public void addCustomer() {
+		
+		bank.get(0).addCustomer(new Customer(bank.get(0).getBankName(), "홍길동","1001",10000));
+		bank.get(0).addCustomer(new Customer(bank.get(0).getBankName(), "이순신","1002",10000));
+		bank.get(0).addCustomer(new Customer(bank.get(0).getBankName(), "짱구","1003",10000));
+		
+		bank.get(1).addCustomer(new Customer(bank.get(0).getBankName(), "홍길동","2001",10000));
+		bank.get(1).addCustomer(new Customer(bank.get(0).getBankName(), "짱아","2002",10000));
+		bank.get(1).addCustomer(new Customer(bank.get(0).getBankName(), "강감찬","2003",10000));
+		
+	}
+	
+	public void myBank(Scanner scan) {
+		
+	}
+	
+	
+}

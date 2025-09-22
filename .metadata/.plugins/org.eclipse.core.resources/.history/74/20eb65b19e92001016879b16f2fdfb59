@@ -1,0 +1,28 @@
+package day16;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class AnonymousClass02 {
+
+	public static void main(String[] args) {
+		// list의 sort
+		List<Integer> list = new ArrayList<>();
+		
+		for(int i=0;i<10;i++) {
+			list.add((int)(Math.random()*10)+1);
+		}
+		System.out.println(list);
+
+		// sort
+		System.out.println("--정렬 후--");
+		Collections.sort(list);		// 기본 오름차순 정렬
+		System.out.println(list);
+		
+//		list.sort(Comparator를 구현한 객체);
+		// Comparator 인터페이스를 구현한 구현체를 넣어야 함(익명클래스 사용)
+		//
+	}
+
+}

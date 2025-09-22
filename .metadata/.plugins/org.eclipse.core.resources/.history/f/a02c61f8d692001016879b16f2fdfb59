@@ -1,0 +1,14 @@
+package day16;
+
+public class StreamEx02 {
+
+	public static void main(String[] args) {
+		/*
+		 * 여행사 상품
+		 * 여행비용이 15세 이상은 100만원, 15세 미만은 80만원 계산
+		 * 
+		 */
+
+	}
+
+}

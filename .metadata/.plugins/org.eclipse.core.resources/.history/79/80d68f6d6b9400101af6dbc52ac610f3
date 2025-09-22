@@ -1,0 +1,115 @@
+package word;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class WordController {
+	private List<Word> wordBook = new ArrayList<>();
+
+	public void addWord() {
+		// 기본단어 추가
+		Word w = new Word("dog");
+		List<String> tmp = new ArrayList<>();
+		
+		tmp.add("강아지");
+		tmp.add("개");
+		tmp.add("뽀삐");
+		wordBook.add(w);
+		
+		List<String> tmp2 = new ArrayList<>();
+		
+		tmp2.add("고양이");
+		tmp2.add("야옹이");
+		tmp2.add("냥이");
+		Word w2 = new Word("cat", tmp2);
+		wordBook.add(w2);
+		
+		List<String> tmp3 = new ArrayList<>();
+		
+		tmp3.add("고양이");
+		tmp3.add("야옹이");
+		tmp3.add("냥이");
+		Word w3 = new Word("pig", tmp3);
+		wordBook.add(w3);
+		
+	}
+
+
+	public int menuPrint(Scanner scan) {
+		// 메뉴 출력
+		System.out.println("1.단어등록 | 2. 단어검색|3.단어수정|\\n\"+\r\n"
+				+ "\4.단어 출력(전체)|5.단어삭제|\\n\"+\r\n"
+				+ "\6.단어를 파일로 출력|7.종료\"");
+		System.out.println("memu>");
+		return scan.nextInt();
+		
+	}
+	
+	public void insertWord(Scanner scan) {
+		// 단어 등록
+		System.out.println("단어>");
+		String word  = scan.next();
+		List<String> tmp = new ArrayList<>();
+		
+		String end = "a";
+		
+		while(!end.toLowerCase().equals("y")) {
+			System.out.println("뜻>");
+			tmp.add(scan.next());
+			System.out.println("종료(y)>");
+			end = scan.next();
+		}
+		wordBook.add(new Word(word,tmp));
+		System.out.println("등록완료!");
+		
+	}
+
+
+	public void searchWord(Scanner scan) {
+		// 단어검색
+		System.out.println("단어>");
+		String word = scan.next();
+		int index = wordBook.indexOf(new Word(word));
+		if(index == -1) {
+			System.out.println("검색 단어가 없습니다.");
+			return;
+		}
+		System.out.println(wordBook.get(index));
+		
+	}
+
+	public void modifyWord(Scanner scan) {
+		// 
+		
+	}
+
+	public void printWord() {
+		// 전체 단어장 출력
+		System.out.println("--단어장--");
+		for(Word w : wordBook) {
+			System.out.println(w);
+		}
+		System.out.println("---------");
+	}
+
+	public void deleteWord(Scanner scan) {
+		// 단어 삭제
+		System.out.println("단어>");
+		String word = scan.next();
+		
+		if(!wordBook.remove(new Word(word))) {
+			System.out.println("삭제 단어가 없습니다.");
+			return;
+		}
+		System.out.println("삭제 완료");
+		
+	}
+
+	public void fileWord() {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+}

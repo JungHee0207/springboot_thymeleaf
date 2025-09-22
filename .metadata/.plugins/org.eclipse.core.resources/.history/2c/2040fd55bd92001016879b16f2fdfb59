@@ -1,0 +1,15 @@
+package day16;
+
+public class Stream03 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int arr[] = {1,2,3,4,5,6,7,8,8,9,9,8,,3,5,7};
+		// 스트림으로 구성하여 중복제거하고, 정렬하여, 짝수만 출력
+		
+		
+		// 스트림으로 구성하여, 중복제거하고, 홀수만 배열로 리턴
+		
+	}
+
+}

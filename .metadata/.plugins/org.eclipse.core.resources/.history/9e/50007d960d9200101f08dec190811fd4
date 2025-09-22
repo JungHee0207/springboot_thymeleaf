@@ -1,0 +1,40 @@
+package day15;
+
+import java.util.Scanner;
+
+import day10.Product;
+
+public class SaleMain {
+
+	public static void main(String[] args) {
+		// Sale 클래스 생성 => 제네릭으로 생성
+		/*
+		 * main
+		 * 1.메뉴추가|2.메뉴보기|3.제품주문|4.주문내역보기|5.종료
+		 */
+		//1. 전체 메뉴 보여주기 
+		//2. 주문 > 메뉴 , 수량 받기
+		//3. 주문이 완료되었습니다. => 전체 주문 내역보기 출력
+		Scanner scan = new Scanner(System.in);
+		SaleController sc = new SaleController();
+		
+		
+		Product[] menu = new Product[5];
+		menu[0] = new Product("김밥", 3500);
+		menu[1] = new Product("라면", 4000);
+		menu[2] = new Product("떡볶이", 3000);
+		menu[3] = new Product("볶음밥", 5500);
+		menu[4] = new Product("라볶이", 4500);
+		
+		sc.defaultMenu();
+		
+		while(true) {
+			System.out.println("1.메뉴추가|2.메뉴보기|3.제품주문|4.주문내역보기|5.종료");
+			sc.menuList(scan);
+			
+		}
+		
+
+	}
+
+}

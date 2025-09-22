@@ -1,0 +1,7 @@
+package bank1;
+
+public class Bank {
+	private String bankName;
+	private List<Customer> cust = new ArrayList<>();
+	
+}

@@ -1,0 +1,22 @@
+package bank1;
+
+public class Customer {
+	private String bankName ;
+	private String custName;
+	private String accNo;
+	private int amt;
+	
+	public Customer() {	}
+
+
+
+	public Customer(String bankName, String custName, String accNo, int amt) {
+		super();
+		this.bankName = bankName;
+		this.custName = custName;
+		this.accNo = accNo;
+		this.amt = amt;
+	}
+	
+	
+}

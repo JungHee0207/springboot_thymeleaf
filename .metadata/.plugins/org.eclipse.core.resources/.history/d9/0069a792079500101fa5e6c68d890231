@@ -1,0 +1,10 @@
+package bank1;
+
+public class Customer {
+	private String bankName ;
+	private String custName;
+	private String accNo;
+	private int amt;
+	
+	
+}

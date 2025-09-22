@@ -1,0 +1,31 @@
+package day17;
+
+import java.io.FileWriter;
+
+public class File05 {
+
+	public static void main(String[] args) {
+		// test.txt 파일을 읽어들여 map 저장
+		/*
+		 * 명단 출력 / 합계 / 평균 출력
+		 * 점수가 80점 이상인 학생의 명단과 총 인원수 출력
+		 * 
+		 * 읽어들이는 파일은 모두 String
+		 * 계산을 위해서는 변환이 필요
+		 * Integer.parsInt()
+		 * 
+		 */
+
+		String fileName = "C:\\web_0826_ljh\\memo\\writer.txt";
+		// 파일이름(경로 + 파일명 + 확장자)
+		FileWriter fw = new FileWriter(fileName);
+		
+		for(int i=1;i<=10;i++) {
+			String data = i+ ".test \n";
+			fw.write(data);
+		}
+		fw.close();
+		
+	}
+
+}

@@ -1,0 +1,13 @@
+package day05;
+
+public class Array06 {
+
+	public static void main(String[] args) {
+		// String 배열
+		
+		String[] arr = new String[5];
+		
+
+	}
+
+}

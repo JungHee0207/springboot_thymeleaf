@@ -1,0 +1,50 @@
+package day17;
+
+// 문서 상태 enum
+enum DocumentStatus{
+	DRAFT{
+
+		@Override
+		public String getMessage() {
+			// TODO Auto-generated method stub
+			return "문서가 초안 상태 입니다. 수정이 가능 합니다.";
+		}
+		
+	}, IN_REVIEW{
+
+		@Override
+		public String getMessage() {
+			// TODO Auto-generated method stub
+			return null;
+		}
+		
+	}, APPROVED{
+
+		@Override
+		public String getMessage() {
+			// TODO Auto-generated method stub
+			return null;
+		}
+		
+	}, REJECTED{
+
+		@Override
+		public String getMessage() {
+			// TODO Auto-generated method stub
+			return null;
+		}
+		
+	};
+	
+	public abstract String getMessage();
+	
+}
+
+public class EnumEx02 {
+
+	public static void main(String[] args) {
+		// 
+
+	}
+
+}

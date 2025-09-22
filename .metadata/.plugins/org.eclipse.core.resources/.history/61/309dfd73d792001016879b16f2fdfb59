@@ -1,0 +1,26 @@
+package day16;
+
+public class Customer {
+	private String name ;
+	private int age;
+	private int cost;
+	
+	
+	public Customer() {	}
+	
+	
+	public Customer(String name, int age, int cost) {
+		super();
+		this.name = name;
+		this.age = age;
+		this.cost = cost;
+	}
+
+
+	@Override
+	public String toString() {
+		return "Customer [name=" + name + ", age=" + age + ", cost=" + cost + "]";
+	}
+	
+	
+}

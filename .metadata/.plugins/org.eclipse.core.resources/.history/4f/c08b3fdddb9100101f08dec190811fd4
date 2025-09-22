@@ -1,0 +1,134 @@
+package examStudent;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import studentManager.Subject;
+
+public class Student {
+	//학번(stdNum), 이름, 나이, 전화번호, 주소, 
+    //수강과목(Subject[5] class), cnt
+	private String stdNum;
+	private String stdName;
+	private int stdAge;
+	@Override
+	public boolean equals(Object obj) {
+		// TODO Auto-generated method stub
+		return super.equals(obj);
+	}
+
+	private String stdPhone;
+	private String stdAddress;
+	private List<Subject> subject = new ArrayList<Subject>(); // 각자 본인이 신청한 수강목록
+	
+	//생성자
+	public Student() {}
+
+	public Student(String stdNum, String stdName, int stdAge, String stdPhone, String stdAddress) {
+		this.stdNum = stdNum;
+		this.stdName = stdName;
+		this.stdAge = stdAge;
+		this.stdPhone = stdPhone;
+		this.stdAddress = stdAddress;
+	}
+
+	public Student(String stdNum, String stdName) {
+		this.stdNum = stdNum;
+		this.stdName = stdName;
+	}
+	
+	// 내가 필요한 메서드 추가하기
+	// 수강과목의 객체(Subject)가 들어오면 내 수강배열에 추가
+	public void insertSubject(Subject sub) {
+		
+		// 이미 수강신청을 한 과목일 경우
+		for(int i=0;i<subject.size();i++) {
+			if(subject.get(i).getSubNum()==sub.getSubNum()) {
+				
+			}
+		}
+		
+		subject.add(sub);
+		System.out.println("수강신청 완료!");
+	}
+	
+	// 과목번호를 주면 그 과목번호를 삭제하는 메서드를 추가
+	public void deleteSubject(String subNum) {
+		// subject 배열에서 subNum가 몇번지에 있는지 찾기
+		int index = -1;
+		if(subNum == null) {
+			return;
+		}
+		
+		if(subject.remove(subNum)!=true) {
+			System.out.println("찾는 과목이 없습니다.");
+			return;
+		}
+		
+		System.out.println("수강철회 완료!");
+	}
+	
+	// 내 정보를 출력하는 메서드
+	public void printInfo() {
+		System.out.println(stdName+"("+stdNum+") /"+stdAge);
+		System.out.println(stdPhone+" / "+ stdAddress);
+	}
+	
+	// 내 수강정보를 출력하는 메서드
+	public void printSubject() {
+		// 향상된 for문으로 출력 가능
+		for(Subject i : subject) {		// Integer int 둘다 가능
+			System.out.println(i);
+		}
+			
+	}
+	
+	
+	public String getStdNum() {
+		return stdNum;
+	}
+
+	public void setStdNum(String stdNum) {
+		this.stdNum = stdNum;
+	}
+
+	public String getStdName() {
+		return stdName;
+	}
+
+	public void setStdName(String stdName) {
+		this.stdName = stdName;
+	}
+
+	public int getStdAge() {
+		return stdAge;
+	}
+
+	public void setStdAge(int stdAge) {
+		this.stdAge = stdAge;
+	}
+
+	public String getStdPhone() {
+		return stdPhone;
+	}
+
+	public void setStdPhone(String stdPhone) {
+		this.stdPhone = stdPhone;
+	}
+
+	public String getStdAddress() {
+		return stdAddress;
+	}
+
+	public void setStdAddress(String stdAddress) {
+		this.stdAddress = stdAddress;
+	}
+
+	@Override
+	public String toString() {
+		return "Student [stdNum=" + stdNum + ", stdName=" + stdName + ", stdAge=" + stdAge + ", stdPhone=" + stdPhone
+				+ ", stdAddress=" + stdAddress + ", subject=" +  "]";
+	}
+
+}

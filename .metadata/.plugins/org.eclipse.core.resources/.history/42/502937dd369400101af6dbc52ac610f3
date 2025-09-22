@@ -1,0 +1,14 @@
+package day17;
+
+import java.io.FileWriter;
+
+public class File02 {
+
+	public static void main(String[] args) {
+		// FileWriter
+		
+		FileWriter fw = new FileWriter("test.txt);
+
+	}
+
+}
