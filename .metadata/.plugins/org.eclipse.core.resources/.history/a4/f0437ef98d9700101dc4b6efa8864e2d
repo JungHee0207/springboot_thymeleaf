@@ -1,0 +1,37 @@
+package hamburgerStore;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Manager {
+	
+	List<Ingredient> list ;
+	private String name;		// 재료명
+	private int cost;			// 구매 원가
+	private int sale;			// 판매가 
+	private int count;			// 재고 갯수
+	private int saleCount;		// 판매 갯수
+	private int kind;			// 1.재료, 2.음료수
+	public List<Ingredient> ingredientInsert(Scanner scan) {
+		
+		while(true) {
+			System.out.println("===원자재 등록===");
+			System.out.println("재료명 입력 >");
+			String name = scan.next();
+			System.out.println("구매원가>");
+			int cost = scan.nextInt();
+			System.out.println("판매가>");
+			int sale = scan.nextInt();
+			System.out.println("구매 개수>");
+			int count = scan.nextInt();
+			System.out.println("1.재료, 2.음료수");
+			int kind = scan.nextInt();
+			list.add(new ArrayList(new Ingredient(name,cost,sale,count,kind)))
+			
+		}
+		
+	}
+	
+	
+}

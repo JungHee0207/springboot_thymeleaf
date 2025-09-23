@@ -1,0 +1,23 @@
+package hamburgerStore;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Manager {
+	
+	List<Ingredient> list = new ArrayList<>();
+	
+	public List<Ingredient> ingredientInsert(Scanner scan) {
+		
+		while(true) {
+			System.out.println("===원자재 등록===");
+			System.out.println("재료명 입력 >");
+			String name = scan.next();
+			
+		}
+		
+	}
+	
+	
+}

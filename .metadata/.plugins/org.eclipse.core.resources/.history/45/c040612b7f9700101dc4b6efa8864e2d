@@ -1,0 +1,8 @@
+package hamburgerStore;
+
+public class Gredient {
+	private String name;		// 재료명
+	private int cost;			// 구매 원가
+	private int count;			// 구매 갯수
+	private int kind;			// 1.재료, 2.음료수
+}

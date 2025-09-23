@@ -1,0 +1,198 @@
+
+import java.util.Random;
+import java.util.Scanner;
+
+public class ConsoleTetris {
+
+    static final int WIDTH = 10;
+    static final int HEIGHT = 20;
+    static int[][] board = new int[HEIGHT][WIDTH]; // 0=빈칸, 1=블록
+
+    // 7개 테트리스 블록 모양 (4x4)
+    static final int[][][] SHAPES = {
+        { // I
+            {0,0,0,0},
+            {1,1,1,1},
+            {0,0,0,0},
+            {0,0,0,0}
+        },
+        { // J
+            {1,0,0},
+            {1,1,1},
+            {0,0,0}
+        },
+        { // L
+            {0,0,1},
+            {1,1,1},
+            {0,0,0}
+        },
+        { // O
+            {1,1},
+            {1,1}
+        },
+        { // S
+            {0,1,1},
+            {1,1,0},
+            {0,0,0}
+        },
+        { // T
+            {0,1,0},
+            {1,1,1},
+            {0,0,0}
+        },
+        { // Z
+            {1,1,0},
+            {0,1,1},
+            {0,0,0}
+        }
+    };
+
+    static int currentShape = 0;
+    static int currentRotation = 0;
+    static int currentX = 3;
+    static int currentY = 0;
+    static int[][] currentBlock;
+
+    static Random rand = new Random();
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        spawnBlock();
+
+        while (true) {
+            printBoard();
+            System.out.println("명령어: a(좌), d(우), s(아래), w(회전), q(종료)");
+            String cmd = sc.nextLine();
+            if (cmd.equals("q")) break;
+
+            switch(cmd) {
+                case "a": move(-1,0); break;
+                case "d": move(1,0); break;
+                case "s":
+                    if (!move(0,1)) {
+                        fixBlock();
+                        clearLines();
+                        spawnBlock();
+                        if (!canPlace(currentBlock, currentX, currentY)) {
+                            System.out.println("게임 오버!");
+                            printBoard();
+                            return;
+                        }
+                    }
+                    break;
+                case "w": rotate(); break;
+            }
+        }
+        sc.close();
+    }
+
+    static void spawnBlock() {
+        currentShape = rand.nextInt(SHAPES.length);
+        currentBlock = SHAPES[currentShape];
+        currentX = (WIDTH - currentBlock[0].length) / 2;
+        currentY = 0;
+    }
+
+    static boolean move(int dx, int dy) {
+        if (canPlace(currentBlock, currentX + dx, currentY + dy)) {
+            currentX += dx;
+            currentY += dy;
+            return true;
+        }
+        return false;
+    }
+
+    static void rotate() {
+        int[][] rotated = rotateBlock(currentBlock);
+        if (canPlace(rotated, currentX, currentY)) {
+            currentBlock = rotated;
+        }
+    }
+
+    static int[][] rotateBlock(int[][] block) {
+        int rows = block.length;
+        int cols = block[0].length;
+        int[][] rotated = new int[cols][rows];
+        for (int r=0; r<rows; r++) {
+            for (int c=0; c<cols; c++) {
+                rotated[c][rows-1-r] = block[r][c];
+            }
+        }
+        return rotated;
+    }
+
+    static boolean canPlace(int[][] block, int x, int y) {
+        int rows = block.length;
+        int cols = block[0].length;
+        for (int r=0; r<rows; r++) {
+            for (int c=0; c<cols; c++) {
+                if (block[r][c] == 1) {
+                    int nx = x + c;
+                    int ny = y + r;
+                    if (nx < 0 || nx >= WIDTH || ny < 0 || ny >= HEIGHT) return false;
+                    if (board[ny][nx] == 1) return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    static void fixBlock() {
+        int rows = currentBlock.length;
+        int cols = currentBlock[0].length;
+        for (int r=0; r<rows; r++) {
+            for (int c=0; c<cols; c++) {
+                if (currentBlock[r][c] == 1) {
+                    board[currentY + r][currentX + c] = 1;
+                }
+            }
+        }
+    }
+
+    static void clearLines() {
+        for (int r = HEIGHT - 1; r >= 0; r--) {
+            boolean full = true;
+            for (int c = 0; c < WIDTH; c++) {
+                if (board[r][c] == 0) {
+                    full = false;
+                    break;
+                }
+            }
+            if (full) {
+                // 한 줄 지우고 위로 당기기
+                for (int rr = r; rr > 0; rr--) {
+                    board[rr] = board[rr - 1].clone();
+                }
+                board[0] = new int[WIDTH];
+                r++; // 다시 체크
+            }
+        }
+    }
+
+    static void printBoard() {
+        System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+        for (int r=0; r<HEIGHT; r++) {
+            for (int c=0; c<WIDTH; c++) {
+                if (isCurrentBlock(r, c)) {
+                    System.out.print("■");
+                } else if (board[r][c] == 1) {
+                    System.out.print("■");
+                } else {
+                    System.out.print("·");
+                }
+            }
+            System.out.println();
+        }
+    }
+
+    static boolean isCurrentBlock(int r, int c) {
+        int rows = currentBlock.length;
+        int cols = currentBlock[0].length;
+        int br = r - currentY;
+        int bc = c - currentX;
+        if (br >= 0 && br < rows && bc >= 0 && bc < cols) {
+            return currentBlock[br][bc] == 1;
+        }
+        return false;
+    }
+}

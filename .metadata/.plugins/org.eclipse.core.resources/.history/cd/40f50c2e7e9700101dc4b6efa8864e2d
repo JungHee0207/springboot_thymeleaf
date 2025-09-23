@@ -1,0 +1,129 @@
+package tetris;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+
+public class TetrisGUI extends JFrame {
+
+    private GamePanel gamePanel;
+
+    public TetrisGUI() {
+        setTitle("Swing Tetris");
+        setSize(300, 600);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null); // 화면 중앙
+        setResizable(false);
+
+        gamePanel = new GamePanel();
+        add(gamePanel);
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                gamePanel.handleKey(e.getKeyCode());
+            }
+        });
+
+        setVisible(true);
+
+        // 블록이 자동으로 떨어지게 타이머 설정
+        Timer timer = new Timer(500, e -> {
+            gamePanel.moveDown();
+        });
+        timer.start();
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(TetrisGUI::new);
+    }
+}
+
+class GamePanel extends JPanel {
+    private final int BLOCK_SIZE = 30;
+    private final int WIDTH = 10;
+    private final int HEIGHT = 20;
+
+    private int[][] board = new int[HEIGHT][WIDTH];
+
+    // 블록 위치
+    private int blockX = 4;
+    private int blockY = 0;
+
+    public GamePanel() {
+        setBackground(Color.BLACK);
+    }
+
+    public void handleKey(int keyCode) {
+        switch (keyCode) {
+            case KeyEvent.VK_LEFT:
+                if (canMove(blockX - 1, blockY)) blockX--;
+                break;
+            case KeyEvent.VK_RIGHT:
+                if (canMove(blockX + 1, blockY)) blockX++;
+                break;
+            case KeyEvent.VK_DOWN:
+                moveDown();
+                return;
+        }
+        repaint();
+    }
+
+    public void moveDown() {
+        if (canMove(blockX, blockY + 1)) {
+            blockY++;
+        } else {
+            // 고정
+            board[blockY][blockX] = 1;
+            blockX = 4;
+            blockY = 0;
+            if (!canMove(blockX, blockY)) {
+                JOptionPane.showMessageDialog(this, "Game Over");
+                System.exit(0);
+            }
+        }
+        repaint();
+    }
+
+    private boolean canMove(int x, int y) {
+        return x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT && board[y][x] == 0;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        // 그리드 그리기
+        g.setColor(Color.DARK_GRAY);
+        for (int x = 0; x <= WIDTH; x++) {
+            g.drawLine(x * BLOCK_SIZE, 0, x * BLOCK_SIZE, HEIGHT * BLOCK_SIZE);
+        }
+        for (int y = 0; y <= HEIGHT; y++) {
+            g.drawLine(0, y * BLOCK_SIZE, WIDTH * BLOCK_SIZE, y * BLOCK_SIZE);
+        }
+
+        // 고정된 블록
+        for (int y = 0; y < HEIGHT; y++) {
+            for (int x = 0; x < WIDTH; x++) {
+                if (board[y][x] == 1) {
+                    drawBlock(g, x, y, Color.ORANGE);
+                }
+            }
+        }
+
+        // 현재 떨어지는 블록 (단일 블록만 표시)
+        drawBlock(g, blockX, blockY, Color.CYAN);
+    }
+
+    private void drawBlock(Graphics g, int x, int y, Color color) {
+        g.setColor(color);
+        g.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+        g.setColor(Color.BLACK);
+        g.drawRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+    }
+}
