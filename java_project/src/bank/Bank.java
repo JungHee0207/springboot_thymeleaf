@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Bank {
+	
 	private String bankName;
 	private List<Customer> customers = new ArrayList<>();
 	
@@ -19,13 +20,12 @@ public class Bank {
 	
 	// customer 찾기
 	public Customer findCustomer(String account) {
-		for(Customer c : customers) {
+		for (Customer c : customers) {
 			if(c.getAccount().equals(account)) {
 				return c;
 			}
 		}
-		
-		return null;	// 찾는 사람이 없다면 ...
+		return null; // 찾는 사람이 없다면...
 	}
 	
 	public String getBankName() {
@@ -40,7 +40,5 @@ public class Bank {
 	public void setCustomers(List<Customer> customers) {
 		this.customers = customers;
 	}
-	
-	
 	
 }
